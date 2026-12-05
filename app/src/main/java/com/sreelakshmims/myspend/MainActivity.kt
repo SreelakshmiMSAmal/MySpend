@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
@@ -17,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.sreelakshmims.myspend.presentation.navigation.NavGraph
@@ -38,6 +40,7 @@ class MainActivity : ComponentActivity() {
                 val items = listOf(
                     BottomNavItem("Home", Screen.Dashboard.route, Icons.Default.Home),
                     BottomNavItem("Transactions", Screen.Transactions.route, Icons.AutoMirrored.Filled.List),
+                    BottomNavItem("Debts", Screen.Debts.route, Icons.Default.AccountBalanceWallet),
                     BottomNavItem("Analytics", Screen.Analytics.route, Icons.Default.Star),
                     BottomNavItem("Settings", Screen.Settings.route, Icons.Default.Settings),
                 )
@@ -83,7 +86,7 @@ data class BottomNavItem(
 )
 
 @Composable
-fun MainScreenNavigation(navController: androidx.navigation.NavHostController, modifier: Modifier) {
+fun MainScreenNavigation(navController: NavHostController, modifier: Modifier) {
     Surface(modifier = modifier) {
         NavGraph(navController = navController)
     }

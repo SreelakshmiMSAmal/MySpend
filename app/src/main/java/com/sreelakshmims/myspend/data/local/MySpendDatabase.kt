@@ -6,9 +6,12 @@ import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.sreelakshmims.myspend.data.local.dao.CategoryDao
+import com.sreelakshmims.myspend.data.local.dao.DebtDao
 import com.sreelakshmims.myspend.data.local.dao.ExpenseDao
 import com.sreelakshmims.myspend.data.local.dao.PaymentMethodDao
 import com.sreelakshmims.myspend.data.local.entity.CategoryEntity
+import com.sreelakshmims.myspend.data.local.entity.DebtEntity
+import com.sreelakshmims.myspend.data.local.entity.DebtRepaymentEntity
 import com.sreelakshmims.myspend.data.local.entity.ExpenseEntity
 import com.sreelakshmims.myspend.data.local.entity.PaymentMethodEntity
 
@@ -16,9 +19,11 @@ import com.sreelakshmims.myspend.data.local.entity.PaymentMethodEntity
     entities = [
         ExpenseEntity::class,
         CategoryEntity::class,
-        PaymentMethodEntity::class
+        PaymentMethodEntity::class,
+        DebtEntity::class,
+        DebtRepaymentEntity::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -26,6 +31,7 @@ abstract class MySpendDatabase : RoomDatabase() {
     abstract val expenseDao: ExpenseDao
     abstract val categoryDao: CategoryDao
     abstract val paymentMethodDao: PaymentMethodDao
+    abstract val debtDao: DebtDao
 
     companion object {
         const val DATABASE_NAME = "myspend_db"
@@ -67,6 +73,37 @@ abstract class MySpendDatabase : RoomDatabase() {
                 db.execSQL(
                     "INSERT INTO categories (name, isDefault, necessity) SELECT 'Books', 1, 'SEMI_NECESSITY' WHERE NOT EXISTS (SELECT 1 FROM categories WHERE LOWER(name) = 'books')"
                 )
+            }
+        }
+
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `debts` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `personName` TEXT NOT NULL,
+                        `type` TEXT NOT NULL,
+                        `amountPaise` INTEGER NOT NULL,
+                        `date` INTEGER NOT NULL,
+                        `note` TEXT,
+                        `status` TEXT NOT NULL
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `debt_repayments` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `debtId` INTEGER NOT NULL,
+                        `amountPaise` INTEGER NOT NULL,
+                        `repaymentDate` INTEGER NOT NULL,
+                        `note` TEXT,
+                        FOREIGN KEY(`debtId`) REFERENCES `debts`(`id`) ON UPDATE CASCADE ON DELETE CASCADE
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_debt_repayments_debtId` ON `debt_repayments` (`debtId`)")
             }
         }
     }

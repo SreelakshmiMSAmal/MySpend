@@ -6,6 +6,7 @@ import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.sreelakshmims.myspend.data.local.MySpendDatabase
 import com.sreelakshmims.myspend.data.local.dao.CategoryDao
+import com.sreelakshmims.myspend.data.local.dao.DebtDao
 import com.sreelakshmims.myspend.data.local.dao.ExpenseDao
 import com.sreelakshmims.myspend.data.local.dao.PaymentMethodDao
 import com.sreelakshmims.myspend.data.local.entity.CategoryEntity
@@ -41,7 +42,8 @@ object DatabaseModule {
             .addMigrations(
                 MySpendDatabase.MIGRATION_1_2,
                 MySpendDatabase.MIGRATION_2_3,
-                MySpendDatabase.MIGRATION_3_4
+                MySpendDatabase.MIGRATION_3_4,
+                MySpendDatabase.MIGRATION_4_5
             )
             .addCallback(object : RoomDatabase.Callback() {
                 override fun onCreate(db: SupportSQLiteDatabase) {
@@ -119,5 +121,11 @@ object DatabaseModule {
     @Singleton
     fun providePaymentMethodDao(database: MySpendDatabase): PaymentMethodDao {
         return database.paymentMethodDao
+    }
+
+    @Provides
+    @Singleton
+    fun provideDebtDao(database: MySpendDatabase): DebtDao {
+        return database.debtDao
     }
 }

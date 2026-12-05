@@ -1,9 +1,14 @@
 package com.sreelakshmims.myspend.data
 
 import com.sreelakshmims.myspend.data.local.entity.CategoryEntity
+import com.sreelakshmims.myspend.data.local.entity.DebtEntity
+import com.sreelakshmims.myspend.data.local.entity.DebtRepaymentEntity
+import com.sreelakshmims.myspend.data.local.entity.DebtWithRepayments
 import com.sreelakshmims.myspend.data.local.entity.ExpenseEntity
 import com.sreelakshmims.myspend.data.local.entity.PaymentMethodEntity
 import com.sreelakshmims.myspend.domain.model.Category
+import com.sreelakshmims.myspend.domain.model.Debt
+import com.sreelakshmims.myspend.domain.model.DebtRepayment
 import com.sreelakshmims.myspend.domain.model.Expense
 import com.sreelakshmims.myspend.domain.model.PaymentMethod
 
@@ -46,5 +51,50 @@ fun Expense.toEntity(): ExpenseEntity {
         merchant = merchant,
         note = note,
         createdAt = createdAt
+    )
+}
+
+fun DebtRepaymentEntity.toDebtRepayment(): DebtRepayment {
+    return DebtRepayment(
+        id = id,
+        debtId = debtId,
+        amountPaise = amountPaise,
+        repaymentDate = repaymentDate,
+        note = note
+    )
+}
+
+fun DebtRepayment.toEntity(): DebtRepaymentEntity {
+    return DebtRepaymentEntity(
+        id = id,
+        debtId = debtId,
+        amountPaise = amountPaise,
+        repaymentDate = repaymentDate,
+        note = note
+    )
+}
+
+fun DebtWithRepayments.toDebt(): Debt {
+    return Debt(
+        id = debt.id,
+        personName = debt.personName,
+        type = debt.type,
+        amountPaise = debt.amountPaise,
+        date = debt.date,
+        note = debt.note,
+        status = debt.status,
+        repayments = repayments.map { it.toDebtRepayment() }
+    )
+}
+
+fun Debt.toEntity(): DebtEntity {
+    return DebtEntity(
+        id = id,
+        personName = personName,
+        type = type,
+        amountPaise = amountPaise,
+        date = date,
+        note = note,
+        status = status
     )
 }

@@ -7,6 +7,7 @@ import androidx.navigation.compose.composable
 import com.sreelakshmims.myspend.presentation.add_expense.AddExpenseScreen
 import com.sreelakshmims.myspend.presentation.analytics.AnalyticsScreen
 import com.sreelakshmims.myspend.presentation.dashboard.DashboardScreen
+import com.sreelakshmims.myspend.presentation.debts.DebtsScreen
 import com.sreelakshmims.myspend.presentation.settings.SettingsScreen
 import com.sreelakshmims.myspend.presentation.transactions.TransactionsScreen
 
@@ -31,6 +32,7 @@ fun NavGraph(navController: NavHostController) {
             )
         }
         composable(Screen.Transactions.route) { TransactionsScreen() }
+        composable(Screen.Debts.route) { DebtsScreen() }
         composable(Screen.Analytics.route) { AnalyticsScreen() }
         composable(Screen.Settings.route) { SettingsScreen() }
     }
